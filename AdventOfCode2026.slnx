@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="Day1.Tests/Day1.Tests.csproj" />
   <Project Path="Day1/Day1.csproj" />
+  <Project Path="Day2.Tests/Day2.Tests.csproj" />
+  <Project Path="Day2/Day2.csproj" />
 </Solution>
