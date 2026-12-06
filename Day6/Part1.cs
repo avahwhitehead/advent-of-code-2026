@@ -1,6 +1,4 @@
-﻿using System.Text.Json.Serialization;
-using Newtonsoft.Json;
-using Xunit.Abstractions;
+﻿using Xunit.Abstractions;
 
 namespace Day6;
 
@@ -11,15 +9,13 @@ public class Part1 {
 		_testOutputHelper = testOutputHelper;
 	}
 
-	public int Solve(Dictionary<int,List<int>> input) {
-		var vertexDistances = FillDistances(input);
+	public int Solve(AdjacencyListContainer adjacencyList) {
+		var vertexDistances = FillDistances(adjacencyList);
 
 		return vertexDistances.MaxBy(kvp => kvp.Value).Key;
 	}
 
-	public Dictionary<int, int> FillDistances(Dictionary<int,List<int>> input) {
-		var adjacencyList = BuildAdjacencyMatrix(input);
-
+	public Dictionary<int, int> FillDistances(AdjacencyListContainer adjacencyList) {
 		var vertexDistances = new Dictionary<int, int>();
 
 		// Mark all the vertices at the border of the grid as distance 0
@@ -29,33 +25,6 @@ public class Part1 {
 		FillInnerDistances(adjacencyList, vertexDistances);
 
 		return vertexDistances;
-	}
-
-	public Dictionary<int,List<int>> ParseInput(string input) {
-		var lines = input.Split("\n", StringSplitOptions.RemoveEmptyEntries);
-
-		var res = new Dictionary<int,List<int>>();
-		foreach (var line in lines) {
-			var parts = line.Split("-");
-			var vertexNumber = int.Parse(parts[0]);
-
-			var joinedVertices = parts[1].Split(",", StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
-			res[vertexNumber] = joinedVertices;
-		}
-
-		return res;
-	}
-
-	private AdjacencyListContainer BuildAdjacencyMatrix(Dictionary<int,List<int>> input) {
-		var adjacencyMatrix = new AdjacencyListContainer();
-
-		foreach (var (vertex, adjacentVertices) in input) {
-			foreach (var adjacent in adjacentVertices) {
-				adjacencyMatrix.AddEdge(vertex, adjacent);
-			}
-		}
-
-		return adjacencyMatrix;
 	}
 
 	private void FillBorderDistances(AdjacencyListContainer adjacencyList, Dictionary<int, int> vertexDistances) {
@@ -171,29 +140,5 @@ public class Part1 {
 			// vertexDistances[currentVertex] = adjacentVerticesDistances.Min() + 1;
 			verticesWithKnownDistance.Add(currentVertex);
 		}
-	}
-}
-
-public class AdjacencyListContainer {
-	private readonly Dictionary<int, HashSet<int>> _adjacencyLists;
-
-	public AdjacencyListContainer() {
-		_adjacencyLists = new();
-	}
-
-	public void AddEdge(int a, int b) {
-		_adjacencyLists[a] = _adjacencyLists.GetValueOrDefault(a, new HashSet<int>());
-		_adjacencyLists[a].Add(b);
-
-		_adjacencyLists[b] = _adjacencyLists.GetValueOrDefault(b, new HashSet<int>());
-		_adjacencyLists[b].Add(a);
-	}
-
-	public List<int> GetAdjacentVertices(int vertex) {
-		return _adjacencyLists[vertex].ToList();
-	}
-
-	public List<int> GetAllVertices() {
-		return _adjacencyLists.Keys.ToList();
 	}
 }

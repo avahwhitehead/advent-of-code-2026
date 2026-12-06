@@ -4,11 +4,13 @@ namespace Day6.Tests;
 
 public class Part1Tests {
 	private readonly ITestOutputHelper _testOutputHelper;
+	private readonly InputParser _inputParser;
 	private readonly Part1 _target;
 
 	public Part1Tests(ITestOutputHelper testOutputHelper) {
 		_testOutputHelper = testOutputHelper;
 
+		_inputParser = new InputParser();
 		_target = new Part1(_testOutputHelper);
 	}
 
@@ -43,7 +45,7 @@ public class Part1Tests {
 		};
 
 		// Act
-		var parsedInput = _target.ParseInput(input);
+		var parsedInput = _inputParser.ParseInput(input);
 
 		// Assert
 		Assert.Equal(expected, parsedInput);
@@ -73,9 +75,10 @@ public class Part1Tests {
 			[1] = 0,
 			[6] = 1,
 		};
+		var adjacencyList = AdjacencyListContainer.BuildAdjacencyList(input);
 
 		// Act
-		var actual = _target.FillDistances(input);
+		var actual = _target.FillDistances(adjacencyList);
 
 		var expectedString = string.Join(" ", expected.OrderBy(kvp => kvp.Key).Select(kvp => $"{kvp.Key}:{kvp.Value}"));
 		var actualString = string.Join(" ", actual.OrderBy(kvp => kvp.Key).Select(kvp => $"{kvp.Key}:{kvp.Value}"));
@@ -103,7 +106,7 @@ public class Part1Tests {
 3-1
 8-3
 ";
-		var parsedInput = _target.ParseInput(input);
+		var parsedInput = _inputParser.ParseInputToAdjacencyList(input);
 
 		const int expected = 6;
 
@@ -159,7 +162,7 @@ public class Part1Tests {
 11-10
 10-9
 ";
-		var parsedInput = _target.ParseInput(input);
+		var parsedInput = _inputParser.ParseInputToAdjacencyList(input);
 
 		const int expected = 25;
 
@@ -209,6 +212,7 @@ public class Part1Tests {
 			[11] = [10],
 			[10] = [9],
 		};
+		var adjacencyList = AdjacencyListContainer.BuildAdjacencyList(input);
 
 		var expected = new Dictionary<int, int>();
 		// Vertices at the edge are distance 0
@@ -223,7 +227,7 @@ public class Part1Tests {
 		expected[25] = 2;
 
 		// Act
-		var actual = _target.FillDistances(input);
+		var actual = _target.FillDistances(adjacencyList);
 
 		var expectedString = string.Join(" ", expected.OrderBy(kvp => kvp.Key).Select(kvp => $"{kvp.Key}:{kvp.Value}"));
 		var actualString = string.Join(" ", actual.OrderBy(kvp => kvp.Key).Select(kvp => $"{kvp.Key}:{kvp.Value}"));
@@ -313,7 +317,7 @@ public class Part1Tests {
 15-14
 14-13
 ";
-		var parsedInput = _target.ParseInput(input);
+		var parsedInput = _inputParser.ParseInputToAdjacencyList(input);
 
 		const int expected = 49;
 
@@ -391,6 +395,7 @@ public class Part1Tests {
 			[15] = [14],
 			[14] = [13],
 		};
+		var adjacencyList = AdjacencyListContainer.BuildAdjacencyList(input);
 
 		var expected = new Dictionary<int, int>();
 		// Vertices at the edge are distance 0
@@ -409,7 +414,7 @@ public class Part1Tests {
 		expected[49] = 3;
 
 		// Act
-		var actual = _target.FillDistances(input);
+		var actual = _target.FillDistances(adjacencyList);
 
 		var expectedString = string.Join(" ", expected.OrderBy(kvp => kvp.Key).Select(kvp => $"{kvp.Key}:{kvp.Value}"));
 		var actualString = string.Join(" ", actual.OrderBy(kvp => kvp.Key).Select(kvp => $"{kvp.Key}:{kvp.Value}"));
@@ -428,7 +433,7 @@ public class Part1Tests {
 	[Fact]
 	public void Input() {
 		var input = File.ReadAllText("input.txt");
-		var parsedInput = _target.ParseInput(input);
+		var parsedInput = _inputParser.ParseInputToAdjacencyList(input);
 
 		var actual = _target.Solve(parsedInput);
 
